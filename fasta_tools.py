@@ -31,3 +31,8 @@ def validate_sequences(sequences):
             print(f"Warning: '{name}' contains characters other than ACGT.")
             invalid_names.append(name)
     return invalid_names
+
+
+if __name__ == "__main__":
+    sample = {"SEQ1": "ACGTACGT", "SEQ2": "ACGTNACGT"}
+    print("Invalid sequences:", validate_sequences(sample))
