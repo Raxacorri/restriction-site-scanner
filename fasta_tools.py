@@ -22,3 +22,12 @@ def read_fasta(filepath):
             sequences[current_name] = "".join(chunks).upper()
 
     return sequences
+
+
+def validate_sequences(sequences):
+    invalid_names = []
+    for name, seq in sequences.items():
+        if not re.fullmatch(r"[ACGT]+", seq):
+            print(f"Warning: '{name}' contains characters other than ACGT.")
+            invalid_names.append(name)
+    return invalid_names
