@@ -22,3 +22,6 @@ def find_minus_strand_sites(seq, motif):
     motif_len = len(motif)
     plus_positions = [seq_len - pos - motif_len + 2 for pos in minus_positions]
     return sorted(plus_positions)
+
+if __name__ == "__main__":
+    print("Minus strand hits on + coordinates:", find_minus_strand_sites("AAGAATTCTT", "GAATTC"))
