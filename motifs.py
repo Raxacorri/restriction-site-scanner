@@ -30,3 +30,7 @@ def find_sites(seq, motif):
     pattern = iupac_to_regex(motif)
     lookahead_pattern = f"(?={pattern})"
     return [match.start() + 1 for match in re.finditer(lookahead_pattern, seq.upper())]
+
+
+    if __name__ == "__main__":
+    print("Test positions:", find_sites("GTCGACGTTAAC", "GTYRAC"))
